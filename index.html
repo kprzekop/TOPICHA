@@ -94,7 +94,7 @@ h2.story-title{font-size:clamp(28px,3.6vw,49px);line-height:1.35}
 <img class="poster" src="assets/topicha-poster.webp" width="1536" height="1024" fetchpriority="high" alt="Plakat filmu Topicha: kobieta zanurzona w jeziorze pod pochmurnym niebem.">
 <div class="hero-bottom"><p>Miłość. Zdrada. Zemsta zza grobu.</p><a class="text-link" href="#historia">Poznaj historię ↓</a></div>
 </section>
-<section class="vod-banner" aria-labelledby="vod-info"><div class="vod-banner-copy"><p class="vod-status">Okres festiwalowy</p><h2 id="vod-info">Topicha — dostęp z kuponem producenta</h2><p>Na czas udziału w festiwalach sprzedaż filmów została zawieszona. Dostęp wyłącznie z kuponem producenta.</p></div><a class="vod-cta" href="https://www.milosna.com/zakup.html?film=topicha">Mam kupon producenta ↗</a></section>
+
 
 <section class="content story" id="historia" aria-labelledby="story-title"><p class="section-label">01 / Historia</p><div><h2 class="story-title" id="story-title">Miłość przemija.<br>Krzywda pozostaje.</h2><p class="story-body">Zdradzona przez kochanka dziewczyna nie zaznaje spokoju po śmierci. Jej krzywda powraca, a miłość ustępuje miejsca zemście.</p><p class="story-body">„Topicha” to opowieść o nieszczęśliwej miłości i zemście zza grobu — opowiedziana językiem filmu, z elementami tańca.</p><p class="story-note">Projekt Augustowskiego Teatru Tańca.</p></div></section>
 <section class="content" id="zdjecia" hidden aria-labelledby="gallery-title"><div class="section-top"><h2 id="gallery-title">Z planu</h2><p class="section-label">Fotosy</p></div><div class="gallery-grid"></div></section>
@@ -108,7 +108,7 @@ h2.story-title{font-size:clamp(28px,3.6vw,49px);line-height:1.35}
 // hero: {src: "assets/fotos-glowny.jpg", alt: "Opis fotosu"}
 // gallery: [{src: "assets/plan-01.jpg", alt: "Opis zdjęcia"}]
 // credits: [{role: "Reżyseria", name: "Imię i nazwisko"}]
-const content = {hero:null, gallery:[], credits:[]};
+const content = {hero:null, gallery:[], credits:[{role:'Reżyseria', name:'Krzysztof Przekop i Katharina Kochanowska'}]};
 if(content.hero){const img=document.createElement('img');img.className='hero-image';img.src=content.hero.src;img.alt=content.hero.alt;img.fetchPriority='high';img.addEventListener('load',()=>document.querySelector('.hero').classList.add('has-image'));document.querySelector('.hero').prepend(img);}
 const modal=document.querySelector('dialog'),full=modal.querySelector('img');
 if(content.gallery.length){document.querySelector('#zdjecia').hidden=false;content.gallery.forEach(photo=>{const button=document.createElement('button');button.className='photo';button.type='button';button.setAttribute('aria-label','Powiększ: '+photo.alt);const img=document.createElement('img');img.src=photo.src;img.alt=photo.alt;img.loading='lazy';button.append(img);button.addEventListener('click',()=>{full.src=photo.src;full.alt=photo.alt;modal.showModal()});document.querySelector('.gallery-grid').append(button)})}
